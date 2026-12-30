@@ -1,7 +1,10 @@
 const $ = selector => document.querySelector(selector);
-// Las fotos de sección son decorativas. Si falta una, conservar el encuadre con una imagen local.
+// Si falla una foto, mostrar una ilustración decorativa local.
 for (const photo of document.querySelectorAll('img[data-fallback]')) {
-  const useFallback = () => { photo.src = photo.dataset.fallback; };
+  const useFallback = () => {
+    photo.alt = '';
+    photo.src = photo.dataset.fallback;
+  };
   if (photo.complete && !photo.naturalWidth) useFallback();
   else photo.addEventListener('error', useFallback, { once: true });
 }
