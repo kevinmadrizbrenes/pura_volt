@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es-CR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PURA VOLT CR | Movilidad eléctrica marina en Costa Rica</title>
+<meta name="description" content="Explorá embarcaciones eléctricas, propulsión, servicio técnico y asesoría para tu proyecto en Costa Rica.">
+<link rel="stylesheet" href="styles.css">
+<script src="script.js" defer></script>
+</head>
+<body id="inicio">
+<svg aria-hidden="true" style="position:absolute;width:0;height:0">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="3" d="M8 4v16M16 4v16"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l13-8z"/></symbol>
+</svg>
+<header><div class="wrap bar">
+<a class="brand" href="#inicio" aria-label="Pura Volt Electric Solutions, inicio"><span>Electric Solutions</span></a>
+<nav id="menu" aria-label="Principal">
+<a href="#inicio" aria-current="location">Inicio</a><a href="#embarcaciones">Embarcaciones</a><a href="#tecnologia">Tecnología</a><a href="#servicio">Servicio técnico</a><a href="#asesoria">Asesoría</a><a href="#nosotros">Nosotros</a><a href="#contacto">Contacto</a>
+</nav>
+<a class="btn quote" href="#contacto" data-type="Cotización">Cotizar <svg><use href="#arrow"/></svg></a>
+<button class="hamburger" aria-label="Menú" aria-controls="menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
+</div></header>
+<main>
+<section class="hero" aria-label="Soluciones destacadas" aria-roledescription="carrusel" tabindex="0">
+<article class="slide active">
+<img src="assets/images/hero/hero-01-embarcacion.webp" width="1672" height="941" alt="Bote eléctrico navegando junto a la costa tropical" fetchpriority="high">
+<div class="wrap"><p class="label">Movilidad eléctrica marina</p>
+<h1>Navegá hacia<br>el futuro.</h1>
+<p>Embarcaciones eléctricas para explorar Costa Rica.</p>
+<a class="btn" href="#embarcaciones">Explorar embarcaciones <svg><use href="#arrow"/></svg></a></div>
+</article>
+<article class="slide" inert>
+<img src="assets/images/hero/hero-02-propulsion.webp" width="1672" height="941" alt="Motor eléctrico fuera de borda">
+<div class="wrap"><p class="label">Propulsión eléctrica</p><h2>Innovación<br>que impulsa.</h2><p>Encontrá el motor eléctrico adecuado para tu embarcación.</p><a class="btn" href="#contacto" data-type="Propulsión">Consultar propulsión <svg><use href="#arrow"/></svg></a></div>
+</article>
+<article class="slide long" inert>
+<img src="assets/images/hero/hero-03-solar-blueprint.webp" width="1672" height="941" alt="Plano conceptual del sistema solar, baterías y motor">
+<div class="wrap"><p class="label">Integración solar</p><h2>Energía inteligente,<br>navegación sostenible.</h2><p>Evaluá cómo integrar energía solar a bordo.</p><a class="btn" href="#contacto" data-type="Asesoría">Consultar mi proyecto <svg><use href="#arrow"/></svg></a></div>
+</article>
+<article class="slide long" inert>
+<img src="assets/images/hero/hero-04-catamaran.webp" width="1672" height="941" alt="Catamarán en una marina tropical">
+<div class="wrap"><p class="label">Turismo náutico</p><h2>Soluciones para<br>nuevas experiencias.</h2><p>Catamaranes eléctricos para tus recorridos turísticos.</p><a class="btn" href="#contacto" data-type="Cotización" data-model="Catamarán">Solicitar cotización <svg><use href="#arrow"/></svg></a></div>
+</article>
+<div class="wrap controls">
+<span id="current">01</span><div class="indicators"></div><span>04</span>
+<button id="toggle" aria-label="Pausar presentación"><svg><use href="#pause"/></svg></button>
+<button id="prev" aria-label="Anterior"><svg><use href="#arrow"/></svg></button><button id="next" aria-label="Siguiente"><svg><use href="#arrow"/></svg></button>
+</div>
+<span class="sr" role="status"></span>
+</section>
+<div class="wrap services grid">
+<article><img src="assets/images/hero/hero-04-catamaran.webp" alt="Catamarán atracado" width="1672" height="941" loading="lazy"><h2>Venta por proyecto</h2><p>Embarcaciones y propulsión eléctrica según tu ruta, carga y presupuesto.</p><a href="#embarcaciones">Ver embarcaciones</a></article>
+<article id="servicio"><img src="assets/images/hero/hero-02-propulsion.webp" alt="Detalle del motor fuera de borda" width="1672" height="941" loading="lazy"><h2>Servicio técnico</h2><p>Diagnóstico, mantenimiento y reparación de equipos eléctricos marinos.</p><a href="#contacto" data-type="Servicio técnico">Solicitar diagnóstico</a></article>
+<article id="asesoria"><img src="assets/images/hero/hero-03-solar-blueprint.webp" alt="Esquema de electrificación de un bote" width="1672" height="941" loading="lazy"><h2>Asesoría</h2><p>Orientación técnica y comercial para evaluar cómo electrificar tu embarcación.</p><a href="#contacto" data-type="Asesoría">Consultar mi proyecto</a></article>
+</div>
+<section id="embarcaciones" class="band"><div class="wrap">
+<p class="label">Catálogo</p><h2>Embarcaciones eléctricas</h2>
+<p>Modelos de referencia pendientes de confirmación comercial. Las imágenes son ilustrativas y no representan los modelos específicos.</p>
+<div class="filters" role="group" aria-label="Filtrar embarcaciones"></div>
+<div id="models" class="grid" aria-live="polite"></div>
+<button id="more">Ver más modelos</button>
+</div></section>
+<section id="tecnologia" class="wrap split">
+<img src="assets/images/hero/hero-03-solar-blueprint.webp" alt="Vista en despiece de los componentes eléctricos" width="1672" height="941" loading="lazy">
+<div><p class="label">Tecnología</p><h2>Energía a bordo</h2>
+<details open><summary>Propulsión eléctrica</summary>La velocidad de operación, el casco y la carga ayudan a definir el motor adecuado.</details>
+<details><summary>Baterías</summary>La distancia y el tiempo entre recargas orientan la elección de capacidad.</details>
+<details><summary>Recarga</summary>Revisamos los tiempos de atraque y la conexión disponible en el muelle.</details>
+<details><summary>Integración solar</summary>Según el modelo y el espacio en cubierta, los paneles pueden complementar la recarga.</details></div>
+</section>
+<section id="nosotros"><div class="wrap split"><div><p class="label">Sobre Pura Volt CR</p><h2>Tecnología internacional, respaldo local</h2></div><div><p>En Costa Rica, te acompañamos desde la evaluación de tu ruta hasta la selección de la embarcación y su sistema eléctrico.</p><strong>Stefan Geier</strong><br>Fundador y responsable de desarrollo comercial</div></div></section>
+<section id="contacto" class="wrap split">
+<div><p class="label">Contacto</p><h2>Hablemos de tu proyecto</h2><p>Costa Rica</p><a href="tel:+50672800660">+506 7280 0660</a><br><a href="mailto:stefan.geier@puravolt.cr">stefan.geier@puravolt.cr</a><br><a class="btn" href="https://wa.me/50672800660" target="_blank" rel="noopener">WhatsApp <svg><use href="#arrow"/></svg></a></div>
+<form>
+<label>Nombre<input name="nombre" autocomplete="name" required pattern=".*\S.*"></label>
+<label>Correo o teléfono<input name="contacto" required></label>
+<label>Tipo de solicitud<select name="tipo"><option>Cotización</option><option>Propulsión</option><option>Servicio técnico</option><option>Asesoría</option></select></label>
+<label>Ubicación<input name="ubicacion" required placeholder="Ciudad o marina"></label>
+<label>Producto o modelo (opcional)<input name="modelo"></label>
+<label>Mensaje<textarea rows="4" name="mensaje" required></textarea></label>
+<small>Se abrirá WhatsApp para que revisés y enviés el mensaje.</small>
+<button class="btn">Continuar a WhatsApp <svg><use href="#arrow"/></svg></button>
+</form></section>
+</main>
+<footer><div class="wrap"><strong>PURA VOLT CR · Costa Rica</strong><nav aria-label="Pie de página"></nav><a href="mailto:stefan.geier@puravolt.cr">stefan.geier@puravolt.cr</a> · <a href="tel:+50672800660">+506 7280 0660</a><p>Aviso de privacidad pendiente de revisión.</p></div></footer>
+</body></html>

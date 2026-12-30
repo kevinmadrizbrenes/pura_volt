@@ -1,0 +1,27 @@
+# Secretos y configuración local
+.env
+.env.*
+!.env.example
+.aws/
+.ssh/
+.npmrc
+.netrc
+credentials*
+secrets*
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Dependencias, herramientas y temporales
+node_modules/
+.codex/
+.agents/
+.cache/
+tmp/
+*.tmp
+*.log
+*.swp
+*~
+.DS_Store
+Thumbs.db
