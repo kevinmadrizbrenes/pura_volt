@@ -1,4 +1,11 @@
 const $ = selector => document.querySelector(selector);
+// Las fotos de sección son decorativas. Si falta una, conservar el encuadre con una imagen local.
+for (const photo of document.querySelectorAll('img[data-fallback]')) {
+  const useFallback = () => { photo.src = photo.dataset.fallback; };
+  if (photo.complete && !photo.naturalWidth) useFallback();
+  else photo.addEventListener('error', useFallback, { once: true });
+}
+
 const menu = $('#menu');
 const burger = $('.hamburger');
 $('footer nav').innerHTML = menu.innerHTML;
@@ -6,10 +13,14 @@ $('footer [aria-current]').removeAttribute('aria-current');
 function setMenu(open) {
   menu.classList.toggle('open', open);
   burger.setAttribute('aria-expanded', open);
+  if (open) menu.querySelector('a').focus({ preventScroll: true });
 }
 burger.onclick = () => setMenu(!menu.classList.contains('open'));
 document.addEventListener('click', event => {
   if (!burger.contains(event.target)) setMenu(false);
+});
+document.addEventListener('focusin', event => {
+  if (!menu.contains(event.target) && event.target !== burger) setMenu(false);
 });
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && menu.classList.contains('open')) {
@@ -114,9 +125,9 @@ function renderModels() {
       <img src="${slides[picture].querySelector('img').getAttribute('src')}" alt="Ilustración general de navegación eléctrica" width="1672" height="941" loading="lazy">
       <h3>${brand} ${model}</h3>
       <p>${description}<br>${spec}</p>
-      <a href="${source}" target="_blank" rel="noopener">Fuente oficial ↗</a>
+      <a href="${source}" target="_blank" rel="noopener" aria-label="Fuente oficial de ${brand} ${model} (nueva pestaña)">Fuente oficial ↗</a>
       <small>Disponibilidad por confirmar</small>
-      <a href="#contacto" data-type="Cotización" data-model="${brand} ${model}">Solicitar cotización</a>
+      <a href="#contacto" data-type="Cotización" data-model="${brand} ${model}" aria-label="Solicitar cotización de ${brand} ${model}">Solicitar cotización</a>
     </article>`;
   }).join('');
   more.hidden = visible.length <= limit;
